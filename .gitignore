@@ -1,26 +1,36 @@
-# Dependencies
+# Dependencias
 node_modules/
 
-# Build output
+# Build
 dist/
 build/
+out/
+.next/
+.astro/
 
-# Environment variables
+# Variables de entorno (solo se versiona .env.example)
 .env
 .env.local
 .env.*.local
 
-# Logs
+# Lo que generan las herramientas al correr
+coverage/
+.metrics/
+target/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.tsbuildinfo
 *.log
 
-# OS
+# Sistema operativo
 .DS_Store
 Thumbs.db
 
-# IDE
+# Editores
 .vscode/
 .idea/
 
-# Claude Code — personal overrides only (team config is committed)
+# Claude Code: solo lo personal (lo del equipo se versiona)
 .claude/settings.local.json
 CLAUDE.local.md

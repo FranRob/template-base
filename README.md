@@ -1,55 +1,41 @@
 # template-base
 
-Template de proyecto para Claude Code con setup multi-agente, memoria persistente via Engram y reglas modulares auto-cargadas.
+Plantilla de arranque de todo proyecto de CriticalDevs. No depende del stack: trae la forma de trabajar (estructura, versionado, CI, reglas para la IA), no un framework.
 
-## Qué incluye
+## Cómo se arranca un proyecto
 
-```
-.claude/
-├── settings.json          # Hook post-compactación para recuperar estado de Engram
-├── rules/
-│   ├── git-workflow.md    # Gitflow + flujo de PRs (siempre activo)
-│   └── security.md        # Baseline de seguridad (siempre activo)
-└── agents/
-    └── explorer.md        # Sub-agente que mapea el código sin editarlo
+En Claude Code, decir: **"Arrancamos proyecto nuevo: <cliente>"**. La skill de arranque hace el resto:
 
-.engram/config.json        # Bloquea el nombre del proyecto para Engram
-CLAUDE.md                  # Instrucciones del proyecto para Claude Code
-CLAUDE.local.md.example    # Template para overrides personales (gitignoreado)
-```
+1. Confirma que el anticipo está cobrado (etapa 4). Sin anticipo no se arranca.
+2. Crea el repo desde esta plantilla (`gh repo create <nombre> --template <usuario>/template-base --private --clone`).
+3. Pregunta el tamaño (chico, mediano o grande) y qué tiene el proyecto (backend, datos personales, mail, servidor).
+4. Trae del vault, en su versión actual, la constitución y los planos que aplican a `docs/`.
+5. Instala el framework elegido adentro del repo.
+6. Escribe la decisión de arquitectura en `docs/decisiones/`.
+7. Completa `AGENTS.md`, `.engram/config.json` y release-please, y recorre la compuerta de la fase 2.
+8. Primer commit, rama `develop`, push.
 
-## Cómo usar este template
+## Qué trae
 
-1. Hacé click en **Use this template** → Create a new repository
-2. Cloná tu nuevo repo
-3. Completá `CLAUDE.md` con los detalles de tu proyecto
-4. Cambiá `project_name` en `.engram/config.json` por el nombre de tu repo
-5. Copiá `CLAUDE.local.md.example` → `CLAUDE.local.md` y completá tus preferencias personales
-6. Agregá reglas específicas de tu stack en `.claude/rules/`
-7. Abrí Claude Code — todo está listo
+| Archivo | Para qué |
+|---|---|
+| `AGENTS.md` | Instrucciones para la IA: estándares, comandos, reglas de trabajo |
+| `CLAUDE.md` | Importa `AGENTS.md` (Claude Code lee `CLAUDE.md`) |
+| `.claude/rules/` | Git y versiones; seguridad base. Siempre activas |
+| `docs/` | Se completa en el arranque. Ver `docs/README.md` |
+| `.github/workflows/ci.yml` | En cada PR: estructura de la raíz y secretos en el historial |
+| `.github/workflows/release-please.yml` | Versión y CHANGELOG automáticos desde los commits |
+| `release-please-config.json`, `.release-please-manifest.json`, `version.txt` | Configuración de release-please. En proyectos Node, `version.txt` se borra y la versión vive en `package.json` |
+| `.engram/config.json` | Nombre del proyecto para la memoria persistente |
+| `.env.example`, `CHANGELOG.md` | Obligatorios en la raíz |
 
-## Qué personalizar
+## Qué no trae, a propósito
 
-| Archivo | Qué hacer |
-|---------|-----------|
-| `CLAUDE.md` | Reemplazá los placeholders con la info de tu proyecto |
-| `.engram/config.json` | Cambiá `CHANGE_ME` por el nombre de tu repo |
-| `.claude/rules/` | Agregá reglas específicas de tu stack con frontmatter `paths:` |
-| `.claude/agents/` | Agregá sub-agentes especializados que necesite tu proyecto |
+- **Copias de los planos.** La fuente única es el vault (`F:\20-CriticalDevs\05-Estandares-Tecnicos\`). Se traen al arrancar, para que nunca haya dos versiones.
+- **Un framework.** Se instala en el arranque, según el proyecto.
+- **Carpetas vacías.** Se crean cuando aparece el primer archivo que las necesita.
 
-## Sistema de reglas
+## Configuración manual después de crear el repo
 
-Las reglas en `.claude/rules/` soportan frontmatter `paths:` — solo se cargan cuando Claude trabaja con archivos que coincidan. Esto mantiene el contexto liviano:
-
-```markdown
----
-description: Convenciones de API
-paths:
-  - "src/modules/**"
----
-Tus reglas acá...
-```
-
-## Overrides personales
-
-Copiá `CLAUDE.local.md.example` a `CLAUDE.local.md` (gitignoreado). Usalo para preferencias de idioma, quirks del entorno local o reglas de flujo de trabajo personales.
+- *Settings → Actions → General*: activar "Allow GitHub Actions to create and approve pull requests" (lo necesita release-please).
+- La rama por defecto es `main`.
