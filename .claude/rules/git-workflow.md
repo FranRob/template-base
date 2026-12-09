@@ -1,22 +1,23 @@
 ---
-description: Estrategia de branches y flujo de PRs — siempre activo
+description: Ramas, commits, PRs y versiones. Siempre activo.
 ---
 
-## Estrategia de branches (Gitflow)
+## Ramas
 
-- `main` — solo producción. Se mergea desde `develop` en releases deliberados.
-- `develop` — rama de integración. Todas las feature branches mergean acá.
-- Feature branches — corta duración, una por bloque, se bifurcan desde `develop`, PR de vuelta a `develop`.
+- `main`: solo producción. Recibe `develop` en releases deliberados.
+- `develop`: integración. Todas las ramas de trabajo entran acá.
+- Ramas de trabajo: `tipo/descripcion` (`feat/`, `fix/`, `docs/`, `chore/`…), salen de `develop` y vuelven a `develop` por PR. Una por bloque de trabajo.
 
-## Flujo de PRs (obligatorio)
+## Commits y PRs
 
-Cada bloque de trabajo DEBE seguir este flujo — sin excepciones:
+1. Commits con Conventional Commits: `tipo(alcance): descripción`.
+2. El título del PR también sigue Conventional Commits.
+3. **Se mergea con merge commit y el mensaje por defecto de GitHub. Nunca squash.** release-please arma el CHANGELOG con los commits de cada PR; el squash rompe su punto de partida y un mensaje de merge con formato convencional duplica la entrada.
+4. Si el diff supera ~400 líneas, se divide en PRs encadenados.
+5. Nunca varios bloques de trabajo en un solo PR.
 
-1. Crear un issue en GitHub describiendo el bloque → agregar label `status:approved`
-2. Crear branch desde `develop`: `feat/bloque-XX-descripcion` (o `fix/`, `docs/`, etc.)
-3. Trabajar con conventional commits
-4. Abrir PR desde el branch → `develop`
-5. Si el diff supera 400 líneas → dividir en stacked PRs
-6. Mergear y cerrar el issue
+## Versiones
 
-Nunca acumular múltiples bloques en un solo PR.
+- La versión la calcula release-please con SemVer: `feat!` o `BREAKING CHANGE` → mayor; `feat` → menor; `fix`, `perf`, `security`, `revert` → parche; el resto no cambia la versión.
+- Para publicar: merge de `develop` a `main`. release-please abre el PR de release; al mergearlo se crea el tag `vX.Y.Z`.
+- La v1.0.0 es la primera entrega completa al cliente. Antes, la versión empieza con 0.

@@ -1,0 +1,26 @@
+# Versioning with SemVer from Conventional Commits (see .claude/rules/git-workflow.md).
+# On every push to main, release-please opens (or updates) a release PR that bumps the
+# version and CHANGELOG.md. Merging that PR creates the vX.Y.Z tag and the GitHub Release.
+#
+# "simple" release type keeps the version in version.txt (any stack). For Node projects,
+# switch release-type to "node" and delete version.txt: the version then lives in package.json.
+# Requires "Allow GitHub Actions to create and approve pull requests" in the repo settings.
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
