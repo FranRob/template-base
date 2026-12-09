@@ -12,6 +12,14 @@ Antes de escribir código, leer:
 
 Estructura: carpetas por funcionalidad, no por tipo de archivo. Lo que usan dos o más funcionalidades sube a `shared/`; nunca antes. `apps/` solo si hay más de una app.
 
+## Si todavía no hay código: fase de investigación
+
+Mientras el repo no tenga framework instalado, el proyecto está en investigación: se analizan requerimientos, stack, arquitectura y mejores prácticas. Todo lo que se descubre queda escrito, no solo en la conversación:
+
+- Lo que se entiende del problema y de los usuarios → `docs/requerimientos/`.
+- Cada elección de stack o arquitectura → `docs/decisiones/NNNN-<tema>.md`: contexto, opciones consideradas, decisión, trade-off y fuentes (links).
+- Commits con `docs:`. No se instala ningún framework hasta que Franco diga "arrancamos" (skill `criticaldevs-kickoff`).
+
 ## Comandos
 
 <Se completa en el arranque.>
