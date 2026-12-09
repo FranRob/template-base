@@ -4,16 +4,13 @@ Plantilla de arranque de todo proyecto de CriticalDevs. No depende del stack: tr
 
 ## Cómo se arranca un proyecto
 
-En Claude Code, decir: **"Arrancamos proyecto nuevo: <cliente>"**. La skill de arranque hace el resto:
+En tres momentos, con la skill `criticaldevs-kickoff`:
 
-1. Confirma que el anticipo está cobrado (etapa 4). Sin anticipo no se arranca.
-2. Crea el repo desde esta plantilla (`gh repo create <nombre> --template <usuario>/template-base --private --clone`).
-3. Pregunta el tamaño (chico, mediano o grande) y qué tiene el proyecto (backend, datos personales, mail, servidor).
-4. Trae del vault, en su versión actual, la constitución y los planos que aplican a `docs/`.
-5. Instala el framework elegido adentro del repo.
-6. Escribe la decisión de arquitectura en `docs/decisiones/`.
-7. Completa `AGENTS.md`, `.engram/config.json` y release-please, y recorre la compuerta de la fase 2.
-8. Primer commit, rama `develop`, push.
+1. **Abrir** — "Abrimos proyecto nuevo: <nombre>". Crea el repo desde esta plantilla, sin código. Para un cliente, solo con el anticipo cobrado.
+2. **Investigar** — abrir Claude Code en la carpeta del repo y analizar la idea: requerimientos, stack, arquitectura, mejores prácticas. Lo descubierto queda en `docs/requerimientos/` y `docs/decisiones/` (ver `AGENTS.md`).
+3. **Construir** — "Arrancamos". La skill lee lo investigado, pregunta solo lo que falta, copia los planos que aplican, instala los frameworks y recorre la compuerta de la fase 2.
+
+Si la idea ya está clara, se puede ir directo de 1 a 3.
 
 ## Qué trae
 
