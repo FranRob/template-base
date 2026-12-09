@@ -18,6 +18,8 @@ permissions:
 
 jobs:
   release-please:
+    # Never on the template itself: its CHANGELOG and version would be copied into every new project.
+    if: ${{ !github.event.repository.is_template }}
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
